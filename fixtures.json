@@ -1,0 +1,10 @@
+[
+{"tenant":"synthetic-a","key":"REQ-01","amountCents":300,"currency":"MYR","destination":"demo-target-1","status":"timeout"},
+{"tenant":"synthetic-a","key":"REQ-01","amountCents":300,"currency":"MYR","destination":"demo-target-1","status":"accepted"},
+{"tenant":"synthetic-a","key":"REQ-01","amountCents":300,"currency":"MYR","destination":"demo-target-1","status":"accepted"},
+{"tenant":"synthetic-a","key":"REQ-02","amountCents":600,"currency":"MYR","destination":"demo-target-2","status":"accepted"},
+{"tenant":"synthetic-a","key":"REQ-02","amountCents":800,"currency":"MYR","destination":"demo-target-2","status":"accepted"},
+{"tenant":"synthetic-a","key":"REQ-03","amountCents":900,"currency":"MYR","destination":"demo-target-3","status":"timeout"},
+{"tenant":"synthetic-b","key":"REQ-01","amountCents":700,"currency":"MYR","destination":"demo-target-1","status":"accepted"},
+{"tenant":"synthetic-a","key":"REQ-04","amountCents":100,"currency":"USD","destination":"demo-target-4","status":"accepted"}
+]

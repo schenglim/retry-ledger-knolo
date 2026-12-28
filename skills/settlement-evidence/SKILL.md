@@ -1,0 +1,2 @@
+# Retry ledger: settlement corroboration
+Settlement evidence: an authenticated delivery or settlement record with a matching tenant, key, amount, currency and destination may corroborate one accepted request. In this fictional ledger an accepted acknowledgement is the specified billing event; other business contracts may differ. A retrieval receipt proves that this rule text was returned, not that a real invoice or transaction occurred.

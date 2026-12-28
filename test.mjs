@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {reconcile,totals} from './ledger.mjs';
+const rows=JSON.parse(fs.readFileSync('fixtures.json'));
+const results=reconcile(rows);
+test("duplicate accepts and ambiguous first attempt counted once",()=>{assert.equal(results[0].chargeCents,300);assert.equal(results[0].attempts,3)});
+test("conflicting payload excluded entirely",()=>{assert.equal(results[1].state,'conflict');assert.equal(results[1].chargeCents,0)});
+test("timeout without authoritative outcome remains pending",()=>{assert.equal(results[2].state,'pending');assert.equal(results[2].chargeCents,0)});
+test("cross-tenant operation-key reuse is independent",()=>assert.equal(results[3].chargeCents,700));
+test("totals preserve distinct currencies",()=>assert.deepEqual(totals(results),{MYR:1000,USD:100}));
+test("deduplication independent of record ordering",()=>assert.deepEqual(totals(reconcile([...rows].reverse())),totals(results)));
+test("invalid non-integer charge and status fail closed",()=>{assert.throws(()=>reconcile([{...rows[0],amountCents:1.5}]));assert.throws(()=>reconcile([{...rows[0],status:'unknown'}]))});
+test("destination conflict is quarantined",()=>assert.equal(reconcile([rows[1],{...rows[1],destination:"other"}])[0].state,'conflict'));
+test("overflow excluded",()=>assert.throws(()=>totals([{...results[0],chargeCents:Number.MAX_SAFE_INTEGER},{...results[0],chargeCents:1}])));

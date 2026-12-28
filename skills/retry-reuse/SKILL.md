@@ -1,0 +1,2 @@
+# Retry ledger: replay an identical operation
+Retry reuse: an identical operation key, same tenant, same amount, currency and destination references exactly one logical request. If a verified provider acknowledgement already exists, reuse that result without charging again. Do not treat a second network attempt as another billable operation. A remote acknowledgement is evidence of acceptance, not proof of final delivery.

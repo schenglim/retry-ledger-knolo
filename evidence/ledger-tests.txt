@@ -1,0 +1,17 @@
+✔ duplicate accepts and ambiguous first attempt counted once (0.738577ms)
+✔ conflicting payload excluded entirely (0.094272ms)
+✔ timeout without authoritative outcome remains pending (0.047912ms)
+✔ cross-tenant operation-key reuse is independent (0.073862ms)
+✔ totals preserve distinct currencies (0.502961ms)
+✔ deduplication independent of record ordering (0.176336ms)
+✔ invalid non-integer charge and status fail closed (0.229747ms)
+✔ destination conflict is quarantined (0.108444ms)
+✔ overflow excluded (0.104768ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 82.112411

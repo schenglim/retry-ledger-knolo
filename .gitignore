@@ -1,0 +1,4 @@
+node_modules/
+.sandbox-home/
+__pycache__/
+managed/

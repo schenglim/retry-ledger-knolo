@@ -1,0 +1,53 @@
+{
+  "operationResults": [
+    {
+      "tenant": "synthetic-a",
+      "key": "REQ-01",
+      "state": "accepted",
+      "currency": "MYR",
+      "chargeCents": 300,
+      "attempts": 3,
+      "rule": "retry reuse"
+    },
+    {
+      "tenant": "synthetic-a",
+      "key": "REQ-02",
+      "state": "conflict",
+      "currency": "MYR",
+      "chargeCents": 0,
+      "attempts": 2,
+      "rule": "payload conflict"
+    },
+    {
+      "tenant": "synthetic-a",
+      "key": "REQ-03",
+      "state": "pending",
+      "currency": "MYR",
+      "chargeCents": 0,
+      "attempts": 1,
+      "rule": "unknown outcome"
+    },
+    {
+      "tenant": "synthetic-b",
+      "key": "REQ-01",
+      "state": "accepted",
+      "currency": "MYR",
+      "chargeCents": 700,
+      "attempts": 1,
+      "rule": "settlement evidence"
+    },
+    {
+      "tenant": "synthetic-a",
+      "key": "REQ-04",
+      "state": "accepted",
+      "currency": "USD",
+      "chargeCents": 100,
+      "attempts": 1,
+      "rule": "settlement evidence"
+    }
+  ],
+  "totals": {
+    "MYR": 1000,
+    "USD": 100
+  }
+}
